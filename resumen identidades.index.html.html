@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hub de Estudio - Branding e Identidad</title>
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #1e293b;
+      --border-color: #e2e8f0;
+      
+      /* Códigos Hex de la Imagen */
+      --c-raspberry: #F2619C;
+      --c-lilac: #E7BEF8;
+      --c-blueberry: #93ABD9;
+      --c-lemon: #EDE986;
+
+      /* Mapeo Exacto de Combinaciones según la Imagen de Referencia:
+         - Fondo Raspberry (#F2619C) -> Texto Lemon (#EDE986)
+         - Fondo Soft Lilac (#E7BEF8) -> Texto Raspberry (#F2619C)
+         - Fondo Blueberry Milk (#93ABD9) -> Texto Lemon (#EDE986)
+         - Fondo Lemon Cream (#EDE986) -> Texto Raspberry (#F2619C)
+      */
+
+      /* PANEL 1: Raspberry Rose */
+      --color-airey-bg: var(--c-raspberry);
+      --color-airey-card: #fde8f0;
+      --color-airey-text: var(--c-lemon);
+      --color-airey-darktext: #83123d;
+
+      /* PANEL 2: Soft Lilac */
+      --color-glosario-bg: var(--c-lilac);
+      --color-glosario-card: #f9f0fd;
+      --color-glosario-text: var(--c-raspberry);
+      --color-glosario-darktext: #4a1563;
+
+      /* PANEL 3: Blueberry Milk */
+      --color-designpedia-bg: var(--c-blueberry);
+      --color-designpedia-card: #eef3fb;
+      --color-designpedia-text: var(--c-lemon);
+      --color-designpedia-darktext: #1a3461;
+
+      /* PANEL 4: Lemon Cream */
+      --color-wheeler-bg: var(--c-lemon);
+      --color-wheeler-card: #fbfbdf;
+      --color-wheeler-text: var(--c-raspberry);
+      --color-wheeler-darktext: #525008;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-color);
+      padding: 24px 16px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Navegación por Botones */
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .btn-airey { background-color: var(--color-airey-bg); color: var(--color-airey-text); }
+    .btn-glosario { background-color: var(--color-glosario-bg); color: var(--color-glosario-text); }
+    .btn-designpedia { background-color: var(--color-designpedia-bg); color: var(--color-designpedia-text); }
+    .btn-wheeler { background-color: var(--color-wheeler-bg); color: var(--color-wheeler-text); }
+
+    .btn.active, .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    /* Paneles */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Header Estilo Banner App */
+    .hero-banner {
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .banner-airey { background-color: var(--color-airey-bg); color: var(--color-airey-text); }
+    .banner-glosario { background-color: var(--color-glosario-bg); color: var(--color-glosario-text); }
+    .banner-designpedia { background-color: var(--color-designpedia-bg); color: var(--color-designpedia-text); }
+    .banner-wheeler { background-color: var(--color-wheeler-bg); color: var(--color-wheeler-text); }
+
+    .hero-banner h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    /* Lista Vertical de Tarjetas */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      border: 1px solid var(--border-color);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .badge-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .badge-airey { background-color: var(--color-airey-bg); color: var(--color-airey-text); }
+    .badge-glosario { background-color: var(--color-glosario-bg); color: var(--color-glosario-text); }
+    .badge-designpedia { background-color: var(--color-designpedia-bg); color: var(--color-designpedia-text); }
+    .badge-wheeler { background-color: var(--color-wheeler-bg); color: var(--color-wheeler-text); }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .card-body {
+      font-size: 0.98rem;
+      color: #334155;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: #0f172a;
+    }
+
+    /* Cajas internas con fondo pastel */
+    .colored-box {
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+    }
+
+    .box-airey { background-color: var(--color-airey-card); border: 1px solid #f9ccdf; }
+    .box-glosario { background-color: var(--color-glosario-card); border: 1px solid #f0d5fa; }
+    .box-designpedia { background-color: var(--color-designpedia-card); border: 1px solid #c7d5ee; }
+    .box-wheeler { background-color: var(--color-wheeler-card); border: 1px solid #f3f0aa; }
+
+    /* Tablas dentro de tarjetas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 10px 8px;
+      text-align: left;
+    }
+
+    th {
+      font-weight: 700;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Navegación por Botones -->
+    <div class="nav-buttons">
+      <button class="btn btn-airey active" onclick="openTab('airey', this)">Diseño de Marca</button>
+      <button class="btn btn-glosario" onclick="openTab('glosario', this)">Glosario de Branding</button>
+      <button class="btn btn-designpedia" onclick="openTab('designpedia', this)">Designpedia</button>
+      <button class="btn btn-wheeler" onclick="openTab('wheeler', this)">Designing Brand Identity</button>
+    </div>
+
+    <!-- PANEL 1: DISEÑO DE MARCA (Fondo Raspberry #F2619C + Texto Lemon #EDE986) -->
+    <div id="airey" class="tab-content active">
+      <div class="hero-banner banner-airey">
+        <h1>Diseño de Marca</h1>
+        <p>Apuntes y resumen de estudio de Identidad Visual basados en David Airey ("Logo Design Love").</p>
+      </div>
+
+      <div class="cards-list">
+        
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-airey">1</span>
+            <div class="card-title">Fundamentos e Importancia de la Identidad</div>
+          </div>
+          <div class="card-body">
+            <p>La identidad de marca es el conjunto de elementos visuales y conceptuales que permiten identificar, diferenciar y otorgar un valor percibido a una organización frente a la saturación del mercado.</p>
+            
+            <div class="colored-box box-airey">
+              <strong>Diferenciaciones clave:</strong>
+              <ul>
+                <li><strong>Logotipo:</strong> Marca gráfica o símbolo distintivo.</li>
+                <li><strong>Identidad visual:</strong> Sistema gráfico completo (tipografía, colores, papelería, normas de aplicación).</li>
+                <li><strong>Marca:</strong> Percepción y representación mental global que el público sostiene sobre la organización.</li>
+              </ul>
+            </div>
+            
+            <p style="margin-top: 14px;"><strong>Psicología del consumidor:</strong> Los clientes eligen productos guiados por el valor percibido (estatus, confianza, reputación) más que por el valor intrínseco o racional. Una identidad sólida genera un vínculo emocional perdurable.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-airey">2</span>
+            <div class="card-title">Los 7 Ingredientes Básicos de un Logotipo Icónico</div>
+          </div>
+          <div class="card-body">
+            <p>Un logotipo exitoso no requiere representar de forma literal la actividad de la empresa. Debe cumplir con 7 propiedades esenciales:</p>
+            
+            <div class="colored-box box-airey">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Propiedad</th>
+                    <th>Explicación</th>
+                    <th>Ejemplo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Simplicidad</strong></td><td>Reconocimiento rápido y adaptación fácil.</td><td>FedEx, NHS.</td></tr>
+                  <tr><td><strong>Relevancia</strong></td><td>Adecuado para el sector y público sin mostrar el producto.</td><td>Hawaiian Airlines.</td></tr>
+                  <tr><td><strong>Atemporalidad</strong></td><td>Evita modas pasajeras para perdurar en el tiempo.</td><td>Univ. de Vanderbilt.</td></tr>
+                  <tr><td><strong>Distinción</strong></td><td>Cualidad única identificable en blanco y negro.</td><td>TalkMore.</td></tr>
+                  <tr><td><strong>Memorable</strong></td><td>Impacto visual inmediato tras un vistazo rápido.</td><td>New Bedford Museum.</td></tr>
+                  <tr><td><strong>Escalabilidad</strong></td><td>Legible en tamaños reducidos (hasta 2.5 cm).</td><td>Sugoi.</td></tr>
+                  <tr><td><strong>Enfoque único</strong></td><td>Un solo elemento distintivo para no recargar.</td><td>Propiedad Francesa.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-airey">3</span>
+            <div class="card-title">Metodología y Etapas del Proceso de Diseño</div>
+          </div>
+          <div class="card-body">
+            <ol>
+              <li><strong>Brief de diseño:</strong> Documento inicial que define objetivos, público meta, adjetivos clave y el tomador de decisiones.</li>
+              <li><strong>Investigación y mapas mentales:</strong> Estudio de la competencia y libre asociación de palabras para definir símbolos visuales.</li>
+              <li><strong>Bocetado a mano (Sketchbook):</strong> Fase indispensable para explorar conceptos rápidamente sin restricciones técnicas del ordenador.</li>
+              <li><strong>Desarrollo digital:</strong> Traslado a formato vectorial (Illustrator) trabajando primero en blanco y negro.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-airey">4</span>
+            <div class="card-title">Estrategias de Rediseño (Rebranding) y Capital de Marca</div>
+          </div>
+          <div class="card-body">
+            <p>Modificar una marca existente conlleva un alto riesgo debido al capital de marca (brand equity) acumulado.</p>
+            
+            <div class="colored-box box-airey">
+              <strong>Casos de Estudio:</strong>
+              <ul>
+                <li><em>Caso Tropicana (2009):</em> Perdió 33 millones de dólares (caída del 20% en ventas) al quitar la naranja con el sorbete de sus envases.</li>
+                <li><em>Caso New Coke (1985):</em> Provocó más de 400.000 quejas por modificar la identidad tradicional.</li>
+              </ul>
+            </div>
+            
+            <p style="margin-top: 12px;"><strong>Ajustes o Refinamientos:</strong> Si la marca es fuerte pero anticuada, se aplica un refinamiento ligero (ej. JCJ Architecture) para mantener el capital visual.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-airey">5</span>
+            <div class="card-title">Aspectos Comerciales y Prácticas Profesionales</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li><strong>Estructura de cobro:</strong> Se cotiza mediante tarifa fija por proyecto (jamás por hora, para no penalizar la eficiencia ni causar incertidumbre).</li>
+              <li><strong>Condiciones financieras:</strong> Solicitar un anticipo (33% a 50%) previo al inicio del trabajo y cotizar en la moneda local del diseñador.</li>
+              <li><strong>Trabajo especulativo (Spec Work):</strong> Los concursos o entregas no remuneradas devalúan la profesión. Se recomienda el trabajo pro bono para causas locales.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="colored-box box-airey" style="margin-top: 0;">
+            <strong style="color: var(--color-airey-darktext); font-size: 1.05rem;">Puntos Clave y Posibles Preguntas Trampa:</strong>
+            <ul style="margin-top: 10px;">
+              <li><em>¿El logotipo debe mostrar qué hace la empresa?</em> Falso. La distinción e idoneidad importan más que la representación literal.</li>
+              <li><em>¿Cuándo se usa la computadora?</em> Únicamente cuando la idea conceptual fue resuelta a mano en el cuaderno de bocetos.</li>
+              <li><em>¿El color hace la distinción principal?</em> Falso. La silueta en blanco y negro es el factor primario de reconocimiento.</li>
+              <li><em>¿Rediseñar es mejor que actualizar?</em> Falso. Si hay alto brand equity, se debe optar por un refinamiento ligero.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PANEL 2: GLOSARIO DE BRANDING (Fondo Soft Lilac #E7BEF8 + Texto Raspberry #F2619C) -->
+    <div id="glosario" class="tab-content">
+      <div class="hero-banner banner-glosario">
+        <h1>Glosario Esencial de Branding</h1>
+        <p>Conceptos fundamentales de gestión, arquitectura, valor y posicionamiento de marca.</p>
+      </div>
+
+      <div class="cards-list">
+        
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-glosario">1</span>
+            <div class="card-title">Estrategia, Propósito y Posicionamiento</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li><strong>Brand Purpose (Propósito de Marca):</strong> La razón de ser fundamental de una marca más allá de generar ganancias monetarias. Responde al "¿por qué existimos?".</li>
+              <li><strong>Brand Positioning (Posicionamiento):</strong> El lugar único y diferenciado que ocupa la marca en la mente del consumidor respecto a sus competidores.</li>
+              <li><strong>Brand Essence (Esencia de Marca):</strong> El corazón o alma de la marca encapsulado en una idea central o pocas palabras (ej. Nike: "Authentic Athletic Performance").</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-glosario">2</span>
+            <div class="card-title">Arquitectura de Marca (Brand Architecture)</div>
+          </div>
+          <div class="card-body">
+            <p>Estructura organizativa de las marcas, submarcas y productos de una empresa. Se divide en tres modelos principales:</p>
+            
+            <div class="colored-box box-glosario">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Modelo</th>
+                    <th>Descripción</th>
+                    <th>Ejemplo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Monolítico</strong> (Branded House)</td><td>Una sola marca maestra respalda todas las líneas.</td><td>Google, Virgin.</td></tr>
+                  <tr><td><strong>Endosado</strong> (Endorsed House)</td><td>Marcas individuales conectadas explícitamente a la marca madre.</td><td>Nestlé KitKat, Courtyard by Marriott.</td></tr>
+                  <tr><td><strong>Independiente</strong> (House of Brands)</td><td>Marcas autónomas e independientes gestionadas sin vínculo visible.</td><td>P&G, Unilever.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-glosario">3</span>
+            <div class="card-title">Valor, Equidad y Experiencia</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li><strong>Brand Equity (Capital de Marca):</strong> El valor comercial y financiero adicional que genera el reconocimiento de un nombre de marca fuerte.</li>
+              <li><strong>Brand Touchpoints (Puntos de Contacto):</strong> Cualquier interacción entre el consumidor y la marca (empaque, web, servicio al cliente, tienda).</li>
+              <li><strong>Brand Awareness (Reconocimiento):</strong> El grado de familiaridad y recordación que los clientes tienen de una marca.</li>
+              <li><strong>Brand Guidelines (Manual de Marca):</strong> Documento normativo que establece las reglas de uso visual y verbal de la identidad.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="colored-box box-glosario" style="margin-top: 0;">
+            <strong style="color: var(--color-glosario-darktext); font-size: 1.05rem;">Claves y Diferencias Rápidas para Examen:</strong>
+            <ul style="margin-top: 10px;">
+              <li><em>Branding vs. Marketing:</em> El Branding construye el significado de la marca a largo plazo; el Marketing promueve las ventas a corto/mediano plazo.</li>
+              <li><em>House of Brands vs. Branded House:</em> Branded House = Una marca dominante. House of Brands = Múltiples marcas independientes.</li>
+              <li><em>Brand Identity vs. Brand Image:</em> La Identidad la crea la empresa; la Imagen es la percepción real recibida por el público.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PANEL 3: DESIGNPEDIA (Fondo Blueberry Milk #93ABD9 + Texto Lemon #EDE986) -->
+    <div id="designpedia" class="tab-content">
+      <div class="hero-banner banner-designpedia">
+        <h1>Designpedia</h1>
+        <p>Herramientas y metodologías para la innovación, ideación y resolución creativa de problemas.</p>
+      </div>
+
+      <div class="cards-list">
+        
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-designpedia">1</span>
+            <div class="card-title">Fases del Proceso de Innovación</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li><strong>Mapear:</strong> Comprender el entorno, investigar a los usuarios e identificar oportunidades mediante la observación activa.</li>
+              <li><strong>Empatizar:</strong> Ponerse en el lugar de las personas para entender sus necesidades reales, motivaciones y puntos de dolor.</li>
+              <li><strong>Diseñar:</strong> Generar multitud de soluciones creativas (divergencia) para luego seleccionar las opciones más viables (convergencia).</li>
+              <li><strong>Prototipar y Evaluar:</strong> Materializar las ideas de forma rápida y de bajo costo para probarlas con usuarios reales y aprender de su retroalimentación.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-designpedia">2</span>
+            <div class="card-title">Herramientas Clave de Ideación y Diagnóstico</div>
+          </div>
+          <div class="card-body">
+            <div class="colored-box box-designpedia" style="margin-top: 0;">
+              <ul>
+                <li><strong>Mapa de Empatía:</strong> Herramienta visual para analizar qué piensa, siente, ve, oye, dice y hace el usuario.</li>
+                <li><strong>Customer Journey Map:</strong> Diagrama que representa la experiencia completa del cliente a lo largo del servicio o uso del producto.</li>
+                <li><strong>Moodboard (Tablero de Inspiración):</strong> Composición de imágenes, colores y texturas para definir la dirección estética y conceptual del proyecto.</li>
+                <li><strong>SCAMPER:</strong> Técnica de generación de ideas mediante las acciones de Sustituir, Combinar, Adaptar, Modificar, Proponer otros usos, Eliminar y Reordenar.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PANEL 4: DESIGNING BRAND IDENTITY (Fondo Lemon Cream #EDE986 + Texto Raspberry #F2619C) -->
+    <div id="wheeler" class="tab-content">
+      <div class="hero-banner banner-wheeler">
+        <h1>Designing Brand Identity</h1>
+        <p>Guía de Alina Wheeler sobre las 5 fases del proceso universal de identidad de marca y sus principios de gestión.</p>
+      </div>
+
+      <div class="cards-list">
+        
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-wheeler">1</span>
+            <div class="card-title">Las 5 Fases del Proceso de Diseño de Identidad</div>
+          </div>
+          <div class="card-body">
+            <p>Alina Wheeler estructura la creación de una identidad de marca en un proceso metódico e iterativo de 5 etapas universales:</p>
+            
+            <div class="colored-box box-wheeler">
+              <ol>
+                <li><strong>Fase 1: Investigación y Análisis (Conducting Research):</strong> Clarificar la visión, misión, valores, competidores y requerimientos del cliente mediante entrevistas e investigación de mercado.</li>
+                <li><strong>Fase 2: Clarificación de la Estrategia (Clarifying Strategy):</strong> Definir el posicionamiento único, la plataforma de marca, el nombre (si aplica) y el brief creativo.</li>
+                <li><strong>Fase 3: Diseño de la Identidad (Designing Identity):</strong> Visualizar el futuro, crear el sistema de marca gráfica, paleta cromática, tipografía e identidad verbal.</li>
+                <li><strong>Fase 4: Creación de Puntos de Contacto (Creating Touchpoints):</strong> Aplicar el sistema en papelería, envases, diseño web, señalética, vehículos y presencia en redes.</li>
+                <li><strong>Fase 5: Gestión de Activos (Managing Assets):</strong> Proteger la marca mediante guías de estilo, manuales de marca y herramientas para garantizar la coherencia a largo plazo.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-wheeler">2</span>
+            <div class="card-title">Elementos Clave del Sistema de Identidad</div>
+          </div>
+          <div class="card-body">
+            <p>Para construir una experiencia de marca unificada, Wheeler destaca los siguientes activos fundamentales:</p>
+            
+            <ul>
+              <li><strong>Logotipo / Marca Gráfica:</strong> La firma visual identificable al instante.</li>
+              <li><strong>Color Temático:</strong> Disparador psicológico clave; el color es la primera señal visual que el cerebro procesa.</li>
+              <li><strong>Tipografía:</strong> Transmite la voz, personalidad y tono del mensaje en cualquier soporte.</li>
+              <li><strong>Lenguaje Visual & Fotografía:</strong> Estilo de ilustraciones, fotografía e iconografía que refuerza el universo de la marca.</li>
+              <li><strong>Slogan o Tagline:</strong> Expresión verbal memorable que sintetiza la propuesta de valor o la promesa.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="badge-num badge-wheeler">3</span>
+            <div class="card-title">Tipos de Marcas Gráficas (Marks & Symbols)</div>
+          </div>
+          <div class="card-body">
+            <div class="colored-box box-wheeler" style="margin-top: 0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Categoría</th>
+                    <th>Definición</th>
+                    <th>Ejemplo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Wordmark</strong></td><td>Logotipo basado en el nombre tipográfico sin símbolo aislado.</td><td>Google, Coca-Cola</td></tr>
+                  <tr><td><strong>Letterform</strong></td><td>Símbolo basado en la letra inicial memorizable.</td><td>Netflix, McDonald's (M)</td></tr>
+                  <tr><td><strong>Pictórico</strong></td><td>Representación gráfica reconocible de una figura o concepto.</td><td>Apple, Twitter/X</td></tr>
+                  <tr><td><strong>Abstracto</strong></td><td>Forma geométrica con significado conceptual o metafórico.</td><td>Nike, Chase Bank</td></tr>
+                  <tr><td><strong>Emblema</strong></td><td>Texto e imagen integrados dentro de una forma o escudo.</td><td>Starbucks, BMW</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="colored-box box-wheeler" style="margin-top: 0;">
+            <strong style="color: var(--color-wheeler-darktext); font-size: 1.05rem;">Principios de Éxito de Alina Wheeler:</strong>
+            <ul style="margin-top: 10px;">
+              <li><em>Coherencia > Rigidez:</em> El sistema debe ser flexible para adaptarse a múltiples plataformas digitales y físicas sin perder el reconocimiento.</li>
+              <li><em>El valor del Brief:</em> Un brief preciso y aprobado por la directiva es el pilar que evita discusiones subjetivas en la fase de diseño.</li>
+              <li><em>Cultura Interna:</em> La marca debe comunicarse primero a los empleados antes de lanzarse al público general.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function openTab(tabName, btnElement) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(c => c.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.btn');
+      buttons.forEach(b => b.classList.remove('active'));
+
+      document.getElementById(tabName).classList.add('active');
+      btnElement.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
